@@ -1,0 +1,26 @@
+[Unit]
+Description=Process Monitoring Service for test
+Documentation=https://github.com/NiceTulipe/test_bash
+After=network.target
+Wants=network.target
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/local/bin/monitoring.sh
+
+# Security settings
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=process-monitoring
+
+[Install]
+WantedBy=multi-user.target

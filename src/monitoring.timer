@@ -1,0 +1,22 @@
+[Unit]
+Description=Run monitoring script every minute
+Documentation=https://github.com/NiceTulipe/test_bash
+Requires=monitoring.service
+After=network-online.target
+
+[Timer]
+# Run 1 minute after boot
+OnBootSec=1min
+# Run every minute
+OnCalendar=*:*:00
+# Don't run missed executions after reboot
+Persistent=false
+# Allow 30 seconds variance to distribute load
+AccuracySec=30s
+
+# Prevent overlapping executions
+Unit=monitoring.service
+
+[Install]
+WantedBy=timers.target
+MultiUser.target
